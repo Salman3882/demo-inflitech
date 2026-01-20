@@ -1,26 +1,476 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Custom animations for professional interactions */
+@keyframes slideInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
+
+@keyframes slideInFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in-left {
+  animation: slideInFromLeft 0.8s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInFromRight 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+:root {
+  /* Base Colors */
+  --background: #ffffff;
+  --foreground: #0f172a;
+  
+  /* Brand Colors - Professional Sky Blue & Deep Blue Palette */
+  --brand-primary: #439cc6;        /* Sky Blue 500 - Professional & Trustworthy */
+  --brand-primary-light: #38bdf8;  /* Sky Blue 400 - Lighter variant */
+  --brand-primary-dark: #0284c7;   /* Sky Blue 600 - Darker variant */
+  --brand-secondary: #10324f;      /* Custom Deep Blue - Professional & Stable */
+  --brand-tertiary: #4f46e5;       /* Indigo 600 - Sophisticated & Modern */
+  
+  /* Extended Professional Palette */
+  --brand-50: #f0f9ff;            /* Sky Blue 50 - Lightest tint */
+  --brand-100: #e0f2fe;           /* Sky Blue 100 - Very light */
+  --brand-200: #bae6fd;           /* Sky Blue 200 - Light */
+  --brand-300: #7dd3fc;           /* Sky Blue 300 - Medium light */
+  --brand-400: var(--brand-primary-light);  /* Sky Blue 400 */
+  --brand-500: var(--brand-primary);        /* Sky Blue 500 - Primary */
+  --brand-600: var(--brand-primary-dark);   /* Sky Blue 600 */
+  --brand-700: #0369a1;           /* Sky Blue 700 - Dark */
+  --brand-800: #075985;           /* Sky Blue 800 - Darker */
+  --brand-900: #0c4a6e;           /* Sky Blue 900 - Darkest */
+  
+  /* Secondary Brand Shades */
+  --secondary-50: #f8fafc;        /* Lightened version of secondary */
+  --secondary-100: #f1f5f9;       /* Very light secondary tint */
+  --secondary-200: #e2e8f0;       /* Light secondary tint */
+  --secondary-300: #94a3b8;       /* Medium secondary tint */
+  --secondary-400: #64748b;       /* Lighter secondary */
+  --secondary-500: #475569;       /* Medium secondary */
+  --secondary-600: #334155;       /* Darker secondary */
+  --secondary-700: #1e293b;       /* Dark secondary */
+  --secondary-800: var(--brand-secondary); /* Custom secondary */
+  --secondary-900: #0a0f1a;       /* Darkest secondary */
+  
+  /* Accent Colors - Professional Supporting Colors */
+  --accent-success: #16a34a;      /* Green 600 - Success states */
+  --accent-success-light: #22c55e; /* Green 500 - Light success */
+  --accent-warning: #ea580c;      /* Orange 600 - Warning states */
+  --accent-warning-light: #f97316; /* Orange 500 - Light warning */
+  --accent-error: #dc2626;        /* Red 600 - Error states */
+  --accent-error-light: #ef4444;  /* Red 500 - Light error */
+  --accent-info: var(--brand-primary); /* Use primary for info */
+  
+  /* Neutral Colors - Professional Gray Scale */
+  --neutral-50: #f8fafc;
+  --neutral-100: #f1f5f9;
+  --neutral-200: #e2e8f0;
+  --neutral-300: #cbd5e1;
+  --neutral-400: #94a3b8;
+  --neutral-500: #64748b;
+  --neutral-600: #475569;
+  --neutral-700: #334155;
+  --neutral-800: #1e293b;
+  --neutral-900: #0f172a;
+  
+  /* Semantic Colors */
+  --success: var(--accent-success);
+  --success-light: var(--accent-success-light);
+  --warning: var(--accent-warning);
+  --warning-light: var(--accent-warning-light);
+  --error: var(--accent-error);
+  --error-light: var(--accent-error-light);
+  --info: var(--brand-primary);
+  --info-light: var(--brand-primary-light);
+  
+  /* Surface Colors - Professional Light Theme */
+  --surface-primary: #ffffff;
+  --surface-secondary: var(--brand-50);
+  --surface-tertiary: var(--brand-100);
+  --surface-elevated: #ffffff;
+  --surface-accent: var(--brand-200);
+  
+  /* Border Colors */
+  --border-primary: var(--neutral-200);
+  --border-secondary: var(--neutral-300);
+  --border-accent: var(--brand-primary);
+  --border-light: var(--brand-200);
+  
+  /* Shadow Colors - Professional Depth */
+  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.06);
+  --shadow-lg: 0 10px 15px -3px rgb(15 23 42 / 0.1), 0 4px 6px -4px rgb(15 23 42 / 0.08);
+  --shadow-xl: 0 20px 25px -5px rgb(15 23 42 / 0.12), 0 8px 10px -6px rgb(15 23 42 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(15 23 42 / 0.15);
+  --shadow-brand: 0 20px 40px -12px color-mix(in srgb, var(--brand-primary) 25%, transparent);
+  --shadow-secondary: 0 20px 40px -12px color-mix(in srgb, var(--brand-secondary) 20%, transparent);
+  
+  /* Typography Colors */
+  --text-primary: var(--brand-secondary);     /* Deep blue for main text */
+  --text-secondary: var(--neutral-600);      /* Medium gray for secondary text */
+  --text-tertiary: var(--neutral-500);       /* Lighter gray for tertiary text */
+  --text-muted: var(--neutral-400);          /* Muted text */
+  --text-on-brand: #ffffff;                  /* White text on brand colors */
+  --text-on-surface: var(--brand-secondary); /* Text on surface backgrounds */
+  
+  /* Interactive States */
+  --hover-overlay: color-mix(in srgb, var(--brand-primary) 8%, transparent);
+  --focus-ring: var(--brand-primary);
+  --selection-bg: color-mix(in srgb, var(--brand-primary) 15%, transparent);
+  
+  /* Professional Gradients */
+  --gradient-brand: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-light));
+  --gradient-brand-reverse: linear-gradient(135deg, var(--brand-primary-light), var(--brand-primary));
+  --gradient-secondary: linear-gradient(135deg, var(--brand-secondary), var(--secondary-700));
+  --gradient-hero: linear-gradient(135deg, var(--surface-primary) 0%, var(--surface-secondary) 40%, var(--surface-tertiary) 100%);
+  --gradient-hero-backdrop: linear-gradient(135deg, 
+    color-mix(in srgb, var(--brand-50) 95%, transparent) 0%,
+    color-mix(in srgb, var(--brand-100) 90%, transparent) 25%,
+    color-mix(in srgb, var(--brand-200) 85%, transparent) 50%,
+    color-mix(in srgb, var(--brand-100) 90%, transparent) 75%,
+    color-mix(in srgb, var(--brand-50) 95%, transparent) 100%);
+  --gradient-text-professional: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary), var(--brand-tertiary));
+  --gradient-card: linear-gradient(145deg, var(--surface-primary), var(--surface-secondary));
+  --gradient-professional: linear-gradient(135deg, var(--brand-50), var(--surface-primary), var(--brand-100));
+}
+
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', 'Andale Mono', 'Ubuntu Mono', monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Light theme is default - no dark mode overrides for now */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  font-feature-settings: 'rlig' 1, 'calt' 1;
+  text-rendering: optimizeLegibility;
+  margin: 0;
+  padding: 0;
+}
+
+/* Selection styling */
+::selection {
+  background: var(--selection-bg);
+  color: var(--text-primary);
+}
+
+::-moz-selection {
+  background: var(--selection-bg);
+  color: var(--text-primary);
+}
+
+/* Focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--neutral-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neutral-300);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neutral-400);
+}
+
+/* Professional component base styles */
+.card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-2px);
+  border-color: var(--border-accent);
+}
+
+.card-professional {
+  background: var(--gradient-card);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(10px);
+}
+
+.btn {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.btn-primary {
+  background: var(--gradient-brand);
+  color: var(--text-on-brand);
+  padding: 0.875rem 2rem;
+  box-shadow: var(--shadow-brand);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2xl), var(--shadow-brand);
+  background: var(--gradient-brand-reverse);
+}
+
+.btn-secondary {
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  border: 2px solid var(--border-accent);
+  padding: 0.75rem 2rem;
+  font-weight: 500;
+}
+
+.btn-secondary:hover {
+  background: var(--surface-accent);
+  border-color: var(--brand-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Typography scale */
+.text-hero {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.text-display {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.text-heading {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.text-subheading {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.text-body {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.text-small {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Utility classes for professional design patterns */
+.glass {
+  backdrop-filter: blur(16px) saturate(180%);
+  background: color-mix(in srgb, var(--surface-primary) 85%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand-200) 60%, transparent);
+  box-shadow: var(--shadow-lg);
+}
+
+.glass-professional {
+  backdrop-filter: blur(20px) saturate(200%);
+  background: color-mix(in srgb, var(--surface-primary) 90%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand-300) 40%, transparent);
+  box-shadow: var(--shadow-xl);
+}
+
+.glow {
+  box-shadow: 0 0 30px color-mix(in srgb, var(--brand-primary) 25%, transparent),
+              var(--shadow-xl);
+}
+
+.glow-secondary {
+  box-shadow: 0 0 25px color-mix(in srgb, var(--brand-secondary) 20%, transparent),
+              var(--shadow-lg);
+}
+
+.surface-professional {
+  background: var(--gradient-professional);
+  border: 1px solid var(--border-light);
+}
+
+/* Hero Section Specific Utilities */
+.hero-background {
+  background: var(--gradient-hero-backdrop);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+.hero-grid {
+  background-image: 
+    linear-gradient(to right, color-mix(in srgb, var(--brand-primary) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--brand-primary) 8%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.gradient-brand-bg {
+  background: var(--gradient-brand);
+}
+
+.gradient-secondary-bg {
+  background: var(--gradient-secondary);
+}
+
+.gradient-text-animated {
+  background: var(--gradient-text-professional);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease-in-out infinite;
+}
+
+.text-brand-primary {
+  color: var(--brand-primary);
+}
+
+.text-brand-secondary {
+  color: var(--brand-secondary);
+}
+
+.text-brand-tertiary {
+  color: var(--brand-tertiary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-tertiary {
+  color: var(--text-tertiary);
+}
+
+.border-brand-primary {
+  border-color: var(--border-primary);
+}
+
+.shadow-brand {
+  box-shadow: var(--shadow-brand);
+}
+
+.shadow-secondary {
+  box-shadow: var(--shadow-secondary);
+}
+
+.bg-neutral-300 {
+  background-color: var(--neutral-300);
+}
+
+.bg-neutral-200 {
+  background-color: var(--neutral-200);
+}
+
+.animate-in {
+  animation: slideInProfessional 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeInProfessional 1s ease-out forwards;
+}
+
+@keyframes slideInProfessional {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeInProfessional {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
